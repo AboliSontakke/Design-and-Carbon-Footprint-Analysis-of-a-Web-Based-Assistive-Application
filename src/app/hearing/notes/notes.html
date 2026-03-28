@@ -1,0 +1,48 @@
+<div class="card">
+  <h2>📝 Notes & Transcripts</h2>
+
+  <div class="note-input-box">
+    <textarea 
+      [(ngModel)]="newNote" 
+      placeholder="Create or paste a new note..."
+      (keydown.enter)="saveNote(newNote)">
+    </textarea>
+    <div class="input-actions">
+      <button (click)="saveNote(newNote)" class="success">💾 Save Note</button>
+      <button (click)="newNote = ''" class="secondary">↺ Clear</button>
+    </div>
+  </div>
+
+  <div class="notes-stats">
+    <span class="stat">📊 Total Notes: <strong>{{ notes.length }}</strong></span>
+    <button *ngIf="notes.length > 0" (click)="clearAllNotes()" class="danger btn-small">🗑️ Clear All</button>
+  </div>
+
+  <div *ngIf="notes.length === 0" class="empty-state">
+    <p>✨ No notes yet. Create one to get started!</p>
+  </div>
+
+  <ul class="notes-list" *ngIf="notes.length > 0">
+    <li *ngFor="let note of notes" class="note-item">
+      <div *ngIf="editingId !== note.id" class="note-view">
+        <div class="note-header">
+          <span class="note-date">{{ note.date }}</span>
+        </div>
+        <pre class="note-content">{{ note.text }}</pre>
+        <div class="note-actions">
+          <button (click)="editNote(note)">✏️ Edit</button>
+          <button (click)="downloadNote(note)" class="success">📥 Download</button>
+          <button (click)="deleteNote(note.id)" class="danger">🗑️ Delete</button>
+        </div>
+      </div>
+
+      <div *ngIf="editingId === note.id" class="note-edit">
+        <textarea [(ngModel)]="editingText" class="edit-textarea"></textarea>
+        <div class="edit-actions">
+          <button (click)="saveEdit(note.id)" class="success">✅ Save</button>
+          <button (click)="cancelEdit()" class="secondary">❌ Cancel</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

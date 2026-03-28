@@ -1,0 +1,36 @@
+<div class="container">
+
+  <h2>📷 Image to Text</h2>
+
+  <input type="file" accept="image/*" (change)="onImageSelect($event)" />
+
+  <div *ngIf="imageUrl" class="preview">
+    <img [src]="imageUrl" alt="Selected Image" />
+  </div>
+
+  <p class="status">{{ status }}</p>
+
+  <div class="output" *ngIf="extractedText">
+    <h3>Extracted Text</h3>
+    <pre>{{ extractedText }}</pre>
+
+    <button (click)="copyText()">📋 Copy</button>
+    <button (click)="downloadText()">⬇ Download</button>
+    <button (click)="speakText()">🔊 Speak</button>
+    <button class="danger" (click)="clearImage()">🗑 Clear</button>
+  </div>
+
+<div *ngIf="carbonResult" class="carbon-box">
+  <h4>🌱 Carbon Footprint</h4>
+
+  <p>
+    <strong>Energy Used:</strong>
+    {{ carbonResult.energy | number:'1.6-6' }} kWh
+  </p>
+
+  <p>
+    <strong>CO₂ Emission:</strong>
+    {{ carbonResult.co2 | number:'1.6-6' }} grams
+  </p>
+</div>
+</div>

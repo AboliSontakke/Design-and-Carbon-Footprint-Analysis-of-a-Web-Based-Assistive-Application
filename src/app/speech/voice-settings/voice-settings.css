@@ -1,0 +1,256 @@
+.settings-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.settings-section h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 13px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group select,
+.form-group input[type="range"] {
+  width: 100%;
+}
+
+.form-group input[type="range"] {
+  height: 8px;
+  cursor: pointer;
+  accent-color: #6366f1;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.settings-section textarea {
+  min-height: 100px;
+  margin-bottom: 16px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button-group button {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 20px;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.preset-btn {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.preset-btn:hover {
+  transform: translateY(-2px);
+  border-color: #6366f1;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.preset-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.preset-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.saved-presets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preset-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #8b5cf6;
+}
+
+.preset-item span {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.preset-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-small {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .presets-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Main Container */
+:host {
+  display: block;
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Section Card */
+.section-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 12px;
+}
+
+/* Inputs & Select */
+select,
+input[type="range"],
+input[type="text"] {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+  padding: 8px 14px;
+  margin: 6px 6px 6px 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* Primary Button */
+.primary-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+/* Secondary Button */
+.secondary-btn {
+  background-color: #2196f3;
+  color: white;
+}
+
+/* Danger Button */
+.danger-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Status Text */
+.status-text {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* 🌱 Carbon Box */
+.carbon-box {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #090909, #080808);
+  border: 1px solid #c8e6c9;
+}
+
+.carbon-box h4 {
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+.carbon-box p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* Preset Buttons */
+.preset-buttons button {
+  background-color: #673ab7;
+  color: white;
+}
+

@@ -1,0 +1,113 @@
+<div class="card">
+  <h2>⚙️ Voice Settings</h2>
+
+  <div *ngIf="status" [ngClass]="'status ' + (status.includes('Error') || status.includes('❌') ? 'error' : status.includes('✅') ? 'success' : 'warning')">
+    {{ status }}
+  </div>
+
+  <!-- Voice Selection -->
+  <div class="settings-section">
+    <h3>🎤 Voice Selection</h3>
+    <div class="form-group">
+      <label for="voiceSelect">Choose Voice</label>
+      <select id="voiceSelect" [(ngModel)]="selectedVoice">
+        <option *ngFor="let voice of voices" [value]="voice.voiceURI">
+          {{ voice.name }} ({{ voice.lang }})
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Voice Controls -->
+  <div class="settings-section">
+    <h3>🎚️ Voice Controls</h3>
+    <div class="controls-grid">
+      <div class="form-group">
+        <label for="rateSlider">Speed: {{ rate.toFixed(1) }}x</label>
+        <input id="rateSlider" type="range" min="0.5" max="2" step="0.1" [(ngModel)]="rate">
+        <small>0.5x = Slow, 1x = Normal, 2x = Fast</small>
+      </div>
+
+      <div class="form-group">
+        <label for="pitchSlider">Pitch: {{ pitch.toFixed(1) }}</label>
+        <input id="pitchSlider" type="range" min="0.5" max="2" step="0.1" [(ngModel)]="pitch">
+        <small>0.5 = Deep, 1 = Normal, 2 = High</small>
+      </div>
+
+      <div class="form-group">
+        <label for="volumeSlider">Volume: {{ (volume * 100).toFixed(0) }}%</label>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.1" [(ngModel)]="volume">
+        <small>0% = Mute, 100% = Maximum</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test -->
+  <div class="settings-section">
+    <h3>🔊 Test Voice</h3>
+    <textarea [(ngModel)]="testText" placeholder="Enter test text..."></textarea>
+    <div class="button-group">
+      <button (click)="testVoice()" [class]="isSpeaking ? 'danger' : 'success'">
+        <span *ngIf="!isSpeaking">🔊 Test Voice</span>
+        <span *ngIf="isSpeaking">⏸️ Stop</span>
+      </button>
+      <button (click)="resetToDefault()" class="secondary">↺ Reset</button>
+    </div>
+  </div>
+
+  <!-- Presets -->
+  <div class="settings-section">
+    <h3>⭐ Voice Presets</h3>
+    <div class="presets-grid">
+      <div class="preset-btn" (click)="applyPreset('normal')">
+        <div class="preset-icon">👤</div>
+        <div class="preset-name">Normal</div>
+      </div>
+      <div class="preset-btn" (click)="applyPreset('slow')">
+        <div class="preset-icon">🐢</div>
+        <div class="preset-name">Slow</div>
+      </div>
+      <div class="preset-btn" (click)="applyPreset('fast')">
+        <div class="preset-icon">⚡</div>
+        <div class="preset-name">Fast</div>
+      </div>
+      <div class="preset-btn" (click)="applyPreset('deep')">
+        <div class="preset-icon">🔈</div>
+        <div class="preset-name">Deep</div>
+      </div>
+      <div class="preset-btn" (click)="applyPreset('high')">
+        <div class="preset-icon">🎵</div>
+        <div class="preset-name">High</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Presets -->
+  <div class="settings-section" *ngIf="savedPresets.length > 0">
+    <h3>💾 Your Saved Presets</h3>
+    <div class="saved-presets-list">
+      <div *ngFor="let preset of savedPresets" class="preset-item">
+        <span>{{ preset }}</span>
+        <div class="preset-item-actions">
+          <button (click)="loadSetting(preset)" class="success btn-small">📂 Load</button>
+          <button (click)="deleteSetting(preset)" class="danger btn-small">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🌱 Carbon Footprint -->
+<div *ngIf="carbonResult" class="carbon-box">
+  <h4>🌱 Carbon Footprint</h4>
+
+  <p>
+    <strong>Energy Used:</strong>
+    {{ carbonResult.energy | number:'1.6-6' }} kWh
+  </p>
+
+  <p>
+    <strong>CO₂ Emission:</strong>
+    {{ carbonResult.co2| number:'1.6-6' }} grams
+  </p>
+</div>
+</div>

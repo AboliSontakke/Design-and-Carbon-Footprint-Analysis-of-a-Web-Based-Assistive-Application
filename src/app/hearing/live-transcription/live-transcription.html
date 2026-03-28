@@ -1,0 +1,70 @@
+<div class="card">
+  <h2>🎤 Live Transcription</h2>
+
+  <div *ngIf="error" class="status error">{{ error }}</div>
+
+  <div *ngIf="!isSupported" class="status error" role="status" aria-live="polite">
+    ⚠️ Speech Recognition API is not supported in your browser.
+    Please use Chrome, Edge, or Safari.
+  </div>
+
+  <div *ngIf="isSupported" class="transcription-box">
+
+    <div class="status-row" style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div class="status-badge" [attr.aria-live]="listening ? 'polite' : 'off'">
+        <strong>{{ listening ? 'Live' : 'Idle' }}</strong>
+      </div>
+
+      <div class="hint" style="color:var(--text-light);font-size:13px">
+        Tip: Allow microphone access and speak clearly.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button (click)="start()" [disabled]="listening" class="btn-primary">
+        <span *ngIf="!listening">🎙️ Start Recording</span>
+        <span *ngIf="listening">⏸️ Recording...</span>
+      </button>
+
+      <button (click)="stop()" [disabled]="!listening">
+        ⏹️ Stop
+      </button>
+
+      <button (click)="reset()" class="secondary">
+        ↺ Reset
+      </button>
+    </div>
+
+    <div class="transcript-display">
+      <h3>Live Caption</h3>
+      <div class="transcript-box" role="region" aria-live="polite">
+        {{ caption || 'Your speech will appear here...' }}
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="downloadTranscript()" class="success">
+        📥 Download Transcript
+      </button>
+
+      <button (click)="copyToClipboard()">
+        📋 Copy to Clipboard
+      </button>
+    </div>
+
+    <!-- 🌱 Carbon Footprint Section -->
+   <div *ngIf="carbonResult" class="carbon-box">
+  <h3>🌱 Carbon Footprint</h3>
+
+  <p>
+    <strong>Energy Used:</strong>
+    {{ carbonResult.energy | number:'1.6-6' }} kWh
+  </p>
+
+  <p>
+    <strong>CO₂ Emission:</strong>
+    {{ carbonResult.co2 | number:'1.6-6' }} grams
+  </p>
+</div>
+  </div>
+</div>

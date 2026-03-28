@@ -1,0 +1,38 @@
+<!-- <div *ngIf="totals$ | async as totals">
+
+  <h2>Cumulative CO₂ Emissions</h2>
+
+  <h1>
+    {{ totals.totalCO2 | number:'1.6-6' }} g CO₂
+  </h1>
+
+  <p>
+    Energy Used: {{ totals.totalEnergy | number:'1.6-6' }}kWh
+  </p>
+
+  <p>Estimated System Load: 150 W</p>
+
+  <button (click)="reset()">Reset</button> -->
+
+
+  <div class="dashboard-container" *ngIf="totals$ | async as totals">
+
+  <h2 class="dashboard-title">
+    Cumulative CO₂ Emissions
+  </h2>
+
+  <div class="co2-value">
+    {{ totals.totalCO2 | number:'1.6-6' }} g CO₂
+  </div>
+
+  <div class="energy">
+    Energy Used: {{ totals.totalEnergy | number:'1.6-6' }} kWh
+  </div>
+
+  <div class="load">
+    Estimated System Load: 150 W
+  </div>
+
+  <button (click)="reset()">Reset</button>
+
+</div>

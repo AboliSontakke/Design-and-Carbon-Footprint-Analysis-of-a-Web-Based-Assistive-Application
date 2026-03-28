@@ -1,0 +1,34 @@
+<div class="container">
+
+  <textarea
+    [(ngModel)]="inputText"
+    placeholder="Enter text here..."
+  ></textarea>
+
+  <div class="buttons">
+    <button (click)="applyHighlight()">Highlight</button>
+    <button (click)="readText()">
+      {{ isSpeaking ? 'Stop' : 'Read' }}
+    </button>
+    <button (click)="downloadText()">Save</button>
+    <button (click)="clearHighlight()">Clear</button>
+  </div>
+
+  <div class="output" [innerHTML]="highlightedText"></div>
+
+  <!-- 🌱 Carbon Footprint Output -->
+  <div *ngIf="carbonResult" class="carbon-box">
+    <h4>🌱 Carbon Footprint</h4>
+
+    <p>
+      <strong>Energy Used:</strong>
+      {{ carbonResult.energy | number:'1.6-6' }} kWh
+    </p>
+
+    <p>
+      <strong>CO₂ Emission:</strong>
+      {{ carbonResult.co2 | number:'1.6-6' }} grams
+    </p>
+  </div>
+
+</div>

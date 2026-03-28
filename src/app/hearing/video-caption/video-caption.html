@@ -1,0 +1,35 @@
+<div class="app">
+  <div class="controls">
+    <input type="file" (change)="onFileSelected($event)" accept="video/mp4" id="vid" hidden />
+    <label for="vid" class="btn-blue">📁 Select Video</label>
+    <button (click)="saveText()" class="btn-green" *ngIf="fullTranscript.length > 0">💾 Save Text</button>
+  </div>
+
+  <div class="video-container" *ngIf="videoUrl">
+    <video controls (play)="startCaptions()" (pause)="stopCaptions()">
+      <source [src]="videoUrl" type="video/mp4" />
+    </video>
+
+    <div class="caption-box" *ngIf="currentCaption">
+      {{ currentCaption }}
+    </div>
+  </div>
+  
+  <div class="history" *ngIf="fullTranscript.length > 0">
+    <p *ngFor="let line of fullTranscript">{{ line }}</p>
+  </div>
+
+  <div *ngIf="carbonResult" class="carbon-box">
+  <h4>🌱 Carbon Footprint</h4>
+
+  <p>
+    <strong>Energy Used:</strong>
+    {{ carbonResult.energy | number:'1.6-6' }} kWh
+  </p>
+
+  <p>
+    <strong>CO₂ Emission:</strong>
+    {{ carbonResult.co2 | number:'1.6-6' }} grams
+  </p>
+</div>
+</div>

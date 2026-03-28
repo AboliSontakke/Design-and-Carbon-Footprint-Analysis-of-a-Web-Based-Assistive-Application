@@ -1,0 +1,49 @@
+<div class="card">
+  <h2>💬 Common Phrases</h2>
+
+  <div *ngIf="status" [class]="'status ' + (status.includes('❌') ? 'error' : status.includes('✅') ? 'success' : 'warning')">{{ status }}</div>
+
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" placeholder="🔍 Search phrases...">
+  </div>
+
+  <div class="add-phrase-section">
+    <h3>Add Custom Phrase</h3>
+    <div class="input-group">
+      <input type="text" [(ngModel)]="newPhrase" placeholder="Enter your phrase...">
+      <select [(ngModel)]="selectedCategory">
+        <option value="Expressions">Expressions</option>
+        <option value="Greetings">Greetings</option>
+        <option value="Questions">Questions</option>
+        <option value="Farewells">Farewells</option>
+        <option value="Custom">Custom</option>
+      </select>
+      <button (click)="addCustomPhrase()" class="success">➕ Add</button>
+    </div>
+  </div>
+
+  <div class="categories-section">
+    <h3>Phrases by Category</h3>
+    <div class="categories-list">
+      <span *ngFor="let cat of categories" class="category-badge">{{ cat }}</span>
+    </div>
+  </div>
+
+  <div class="phrases-container">
+    <div *ngIf="allPhrases.length === 0" class="empty-state">
+      <p>✨ No phrases found. Try adding a custom phrase!</p>
+    </div>
+
+    <div *ngFor="let phrase of allPhrases" class="phrase-item" [class.custom]="phrase.customPhrase">
+      <div class="phrase-content">
+        <div class="phrase-text">{{ phrase.text }}</div>
+        <span class="phrase-category">{{ phrase.category }}</span>
+      </div>
+      <div class="phrase-actions">
+        <button (click)="speakPhrase(phrase.text)" class="success">🔊 Say</button>
+        <button (click)="copyToClipboard(phrase.text)">📋 Copy</button>
+        <button *ngIf="phrase.customPhrase" (click)="deletePhrase(phrase.id)" class="danger">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>

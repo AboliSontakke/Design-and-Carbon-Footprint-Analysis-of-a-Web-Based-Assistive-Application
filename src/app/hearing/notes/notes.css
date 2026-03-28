@@ -1,0 +1,169 @@
+.note-input-box {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.note-input-box textarea {
+  margin-top: 0;
+  margin-bottom: 12px;
+  min-height: 120px;
+}
+
+.input-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.input-actions button {
+  flex: 1;
+}
+
+.notes-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: #f0f9ff;
+  border-left: 4px solid #3b82f6;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.stat {
+  color: #1e293b;
+}
+
+.stat strong {
+  color: #3b82f6;
+  font-size: 18px;
+}
+
+.btn-small {
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+.notes-list {
+  list-style: none;
+}
+
+.note-item {
+  background: var(--light-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #6366f1;
+  border-radius: 8px;
+  padding: 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.note-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: #6366f1;
+}
+
+.note-view {
+  padding: 16px;
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.note-date {
+  font-size: 12px;
+  color: #64748b;
+  background: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.note-content {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.note-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.note-actions button {
+  flex: 1;
+  min-width: 80px;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+
+.note-edit {
+  padding: 16px;
+}
+
+.edit-textarea {
+  margin: 0 0 12px 0;
+  min-height: 150px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-actions button {
+  flex: 1;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .notes-stats {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .note-content {
+    max-height: 150px;
+  }
+
+  .input-actions {
+    flex-direction: column;
+  }
+
+  .note-actions {
+    flex-direction: column;
+  }
+
+  .note-actions button {
+    width: 100%;
+    min-width: unset;
+  }
+}

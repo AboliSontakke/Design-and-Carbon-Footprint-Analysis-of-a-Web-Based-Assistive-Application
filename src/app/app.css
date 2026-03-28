@@ -1,0 +1,49 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #eef2ff;
+}
+
+.main-header {
+  background: #3f51b5;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.home-container {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.feature-buttons {
+  margin-top: 40px;
+}
+
+.feature-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  margin: 10px;
+  border-radius: 10px;
+  font-size: 18px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.hearing {
+  background: #1e88e5;
+}
+.speech {
+  background: #8e24aa;
+}
+.vision {
+  background: #43a047;
+}
+
+.feature-btn:hover {
+  opacity: 0.85;
+}
